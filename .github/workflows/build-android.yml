@@ -19,7 +19,6 @@ jobs:
             echo "Extracting $ZIP_FILE..."
             unzip -qo "$ZIP_FILE" -d _src
             cp -rf _src/ModernCenter_Android/* .
-            cp -rf _src/ModernCenter_Android/.github . 2>/dev/null || true
           fi
 
       - name: Set up JDK 17
@@ -28,8 +27,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept preinstalled Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
